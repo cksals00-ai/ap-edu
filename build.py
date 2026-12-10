@@ -10,8 +10,8 @@ T = {
    heroEyebrow='AP EDU · HANGEUL CUBS', heroTitle=('호랑이 4남매와', '배우는 한글.'),
    heroLead='한 편에 글자 하나. 보고, 말하고, 쓰고, 노래한다. 한국어를 처음 만나는 아이와 어른을 위해.',
    cta='4남매 만나기', cta2='첫 레슨 보기', plat='iPhone · iPad 무료 · YouTube @hangeulcubs',
-   stats=[('42', '무료 레슨', '받침 일곱 소리부터 생활 단어까지'), ('2', '새 모험 본편', 'ㅏ → ㅑ · 네 친구와 5분 이상'), ('3', '언어 힌트', '영어 · 베트남어 · 프랑스어'), ('0', '계정 · 광고', '오프라인 · 기기 내장 발음')],
-   cubs='4남매', cubsLead='받침 하나씩, 네 명이 나눠 가르친다.', episodes='에피소드', episodesLead='새 모험은 ㅏ부터 ㅑ 순서로. 기존 짧은 레슨과 구분해 만나세요.',
+   stats=[('42', '무료 레슨', '받침 일곱 소리부터 생활 단어까지'), ('7', '공개 모험 본편', 'ㅏ → ㅜ · 네 친구와 5분 이상'), ('3', '언어 힌트', '영어 · 베트남어 · 프랑스어'), ('0', '계정 · 광고', '오프라인 · 기기 내장 발음')],
+   cubs='4남매', cubsLead='받침 하나씩, 네 명이 나눠 가르친다.', episodes='에피소드', episodesLead='공개된 본편 7편과 복습 퀴즈, 본편으로 이어지는 쇼츠를 만나세요.',
    app='앱', appLead='배우고 · 듣고 · 풀고. 세 화면, 한 흐름.', event='이벤트', eventLead='받침 마스터를 먼저 써 보고, 후기 한 편.',
    news='소식', all='전체 보기', watch='유튜브에서 보기', words='이 편의 단어', chapters='구간', teaches='맡은 받침', hosts='앱에서 진행하는 레슨',
    look='생김새', role='역할', story='이야기', sheet='모델 시트', sheetNote='2D 턴어라운드 · 표정 시트 (제작용 원화)',
@@ -26,8 +26,8 @@ T = {
    heroEyebrow='AP EDU · HANGEUL CUBS', heroTitle=('Learn Korean with', 'four tiger cubs.'),
    heroLead='One letter per episode. See it, say it, write it, sing it. For children and adults meeting Korean for the first time.',
    cta='Meet the cubs', cta2='Watch Lesson 1', plat='Free on iPhone · iPad · YouTube @hangeulcubs',
-   stats=[('42', 'free lessons', 'from the seven bottom blocks to everyday words'), ('2', 'new adventures', 'ㅏ → ㅑ · over five minutes with all four cubs'), ('3', 'hint languages', 'English · Vietnamese · French'), ('0', 'accounts · ads', 'offline · on-device Korean voice')],
-   cubs='The Cubs', cubsLead='One bottom block each. Four teachers, one alphabet.', episodes='Episodes', episodesLead='Start the new adventures with ㅏ, then ㅑ. Earlier short lessons are listed separately.',
+   stats=[('42', 'free lessons', 'from the seven bottom blocks to everyday words'), ('7', 'public adventures', 'ㅏ → ㅜ · over five minutes with all four cubs'), ('3', 'hint languages', 'English · Vietnamese · French'), ('0', 'accounts · ads', 'offline · on-device Korean voice')],
+   cubs='The Cubs', cubsLead='One bottom block each. Four teachers, one alphabet.', episodes='Episodes', episodesLead='Explore seven public full stories, a review quiz, and Shorts that lead to the matching story.',
    app='The app', appLead='Learn · listen · quiz. Three screens, one flow.', event='Events', eventLead='Try Batchim Master first, write one review.',
    news='News', all='See all', watch='Watch on YouTube', words='Words in this episode', chapters='Chapters', teaches='Bottom block', hosts='Lessons hosted in the app',
    look='Look', role='Role', story='Story', sheet='Model sheet', sheetNote='2D turnaround · expression sheet (production art)',
@@ -53,7 +53,7 @@ def shell(l, title, desc, path, body, og=None, extra_head=''):
 <meta name="description" content="{e(desc, True)}"><link rel="canonical" href="{ORIGIN}{path}">{alts}
 <meta property="og:title" content="{e(title, True)}"><meta property="og:description" content="{e(desc, True)}"><meta property="og:image" content="{ORIGIN}{og}"><meta property="og:url" content="{ORIGIN}{path}"><meta name="theme-color" content="#fff7ea">
 <link rel="icon" href="/assets/ap_edu_mark.svg"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v={V}">{extra_head}</head><body>
+<link rel="stylesheet" href="/assets/site.css?v={V}">{extra_head}<script defer data-ap-analytics src="https://www.apholdings.kr/analytics/ap-analytics.js?v=20261029-counter1"></script></head><body>
 <header class="top"><a class="brand" href="/{l}/"><img src="/assets/ap_edu_wordmark.svg" alt="AP Edu" width="105" height="22"><img class="gicon" src="/assets/cubs_icon64.png" width="22" height="22" alt=""><span class="game">HANGEUL CUBS</span></a><nav>{nav}</nav>{langsw}</header>
 <main>{body}</main>
 <footer><div class="wrap"><div class="fgrid"><div><img src="/assets/ap_edu_wordmark.svg" alt="AP Edu" width="95" height="20"><p>{e(t['studio'])}</p></div>
@@ -72,11 +72,11 @@ def cub_card(l, c, big=False):
     return f'<a class="ccard" href="/{l}/cubs/{c["id"]}/" style="--c:{c["color"]}"><div class="fig"><img src="/assets/art/{c["id"]}_3d.png" alt="{e(c["name"] if l=="ko" else c["en"])}" loading="lazy" width="628" height="840"></div><div class="meta"><span class="role">{e(c["order"] if l=="ko" else c["order_en"])} · {e(c["batchim"] if l=="ko" else c["batchim_en"])}</span><h3>{e(c["name"] if l=="ko" else c["en"])}<small>{e(c["en"] if l=="ko" else c["name"])}</small></h3><p>{e(c["tag"] if l=="ko" else c["tag_en"])}</p></div></a>'
 
 def ep_card(l, x, compact=False):
-    t = T[l]; kind = t['kinds'][x['kind']]
+    t = T[l]; kind = t['kinds'].get(x['kind'], '복습 퀴즈' if l == 'ko' else 'Review quiz')
     n = f'{"레슨" if l=="ko" else "Lesson"} {x["n"]}' if x['n'] else kind
     words = ''.join(f'<span><b>{e(k)}</b> {e(v)}</span>' for k, v in x['words'][:3])
     full = f'<p><a class="more" href="https://youtu.be/{x["full_id"]}" target="_blank" rel="noopener">{"본편 보기" if l=="ko" else "Watch the full lesson"} →</a></p>' if x.get('full_id') else ''
-    return f'''<article class="ecard{' short' if x['kind']=='short' else ''}" id="{x['id']}"><a class="thumb" href="https://youtu.be/{x['id']}" target="_blank" rel="noopener" data-yt="{x['id']}" aria-label="{e(x['title_en'] if l=='en' else x['title'])}"><img src="/assets/yt/{x['id']}.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span><span class="len">{x['len']}</span></a>
+    return f'''<article class="ecard{' short' if x['kind']=='short' else ''}" id="{x['id']}"><a class="thumb" href="https://youtu.be/{x['id']}" target="_blank" rel="noopener" data-yt="{x['id']}" aria-label="{e(x['title_en'] if l=='en' else x['title'])}"><img src="https://i.ytimg.com/vi/{x['id']}/hqdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play" aria-hidden="true">▶</span><span class="len">{x['len']}</span></a>
 <div class="meta"><span class="role">{e(n)} · <i class="letter">{e(x['letter'])}</i> {e(x['rr'])}</span><h3>{e(x['title'] if l=='ko' else x['title_en'])}</h3>{'' if compact else f'<p>{e(x["ko"] if l=="ko" else x["en"])}</p>'}{f'<div class="words">{words}</div>' if words and not compact else ''}{full}</div></article>'''
 
 def lesson_rows(l, host=None, unit=None):
@@ -159,9 +159,9 @@ for l in ('ko', 'en'):
         out(f'/{l}/cubs/{c["id"]}/index.html', shell(l, f'{nm} — Hangeul Cubs', c['tag'] if l == 'ko' else c['tag_en'], f'/{l}/cubs/{c["id"]}/', body, og=f'/assets/art/{c["id"]}_3d.png'))
 
     # EPISODES
-    groups = [('adventure', '새 모험 본편 · 여기서 시작' if l == 'ko' else 'New adventures · start here', '1편 ㅏ → 2편 ㅑ. 네 친구가 함께하는 5분 이상의 이야기.' if l == 'ko' else 'Lesson 1: ㅏ → Lesson 2: ㅑ. Stories over five minutes with all four cubs.'),
+    groups = [('adventure', '새 모험 본편 · 여기서 시작' if l == 'ko' else 'New adventures · start here', 'ㅏ → ㅑ → ㅓ → ㅕ → ㅗ → ㅛ → ㅜ. 공개된 이야기 7편을 순서대로 만나세요.' if l == 'ko' else 'Seven public stories in order: ㅏ → ㅑ → ㅓ → ㅕ → ㅗ → ㅛ → ㅜ.'),
               ('short', '이야기 미리보기 · 쇼츠' if l == 'ko' else 'Story previews · Shorts', '짧게 만나고, 카드 아래 본편 보기로 이어가세요.' if l == 'ko' else 'Meet the cubs, then use Watch the full lesson below each preview.'),
-              ('lesson', '기존 짧은 레슨' if l == 'ko' else 'Earlier short lessons', '새 모험 본편과 별개의 짧은 연습 영상입니다.' if l == 'ko' else 'Short practice videos, separate from the new adventure series.'),
+              ('recap', '복습 퀴즈' if l == 'ko' else 'Review quiz', 'ㅏ·ㅑ·ㅓ·ㅕ를 함께 복습하는 퀴즈입니다.' if l == 'ko' else 'Review ㅏ, ㅑ, ㅓ and ㅕ together in a quiz.'),
               ('talk', '회화편' if l == 'ko' else 'Conversation', '상황 하나에 문장 서너 개.' if l == 'ko' else 'A few phrases for one situation.'),
               ('adult', '성인 초보 · 여행자' if l == 'ko' else 'Adult beginners · travellers', '1분 안에 끝나는 실전 한 컷.' if l == 'ko' else 'One practical clip, under a minute.'),
               ('parent', '보호자 가이드' if l == 'ko' else 'Parent guide', '집에서 아이와 함께 하는 법.' if l == 'ko' else 'How to practise with your child at home.'),
@@ -169,6 +169,7 @@ for l in ('ko', 'en'):
     secs = ''
     for k, h_, d_ in groups:
         items = [x for x in EPISODES if x['kind'] == k]
+        if not items: continue
         secs += f'<div class="sh"><h2>{e(h_)}</h2><p>{e(d_)}</p></div><div class="egrid{" shorts" if k=="short" else ""}">{"".join(ep_card(l, x, compact=(k=="short")) for x in items)}</div>'
     body = f'<section class="page"><div class="wrap"><span class="eyebrow">YOUTUBE @HANGEULCUBS</span><h1>{e(t["episodes"])}</h1><p class="lead">{e(t["episodesLead"])} <a href="{YT}" target="_blank" rel="noopener">{e(t["ytch"])} →</a></p>{secs}</div></section><div id="yt-modal" class="yt-modal" hidden><div class="yt-box"><button class="yt-x" type="button" aria-label="close">×</button><div class="yt-frame"></div></div></div>'
     out(f'/{l}/episodes/index.html', shell(l, f'{t["episodes"]} — Hangeul Cubs', t['episodesLead'], f'/{l}/episodes/', body, og='/assets/yt/MTJwpWDPedc.jpg'))
@@ -317,8 +318,8 @@ from challenge_i18n import CH_I18N
 for l, d in CH_I18N.items():
     build_challenge(l, d, '<script src="/assets/event-config.js?v=1"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script src="/assets/event.js?v=2" defer></script>')
 
-out('/index.html', '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/ko/"><link rel="canonical" href="https://edu.apholdings.kr/ko/"><script>(function(){var l=(navigator.language||"").toLowerCase().slice(0,2);location.replace("/"+(["ko","vi","fr"].indexOf(l)>=0?l:"en")+"/")})()</script></head><body></body></html>')
-out('/404.html', '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/ko/"></head><body></body></html>')
+out('/index.html', '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/ko/"><link rel="canonical" href="https://edu.apholdings.kr/ko/"><script>(function(){var l=(navigator.language||"").toLowerCase().slice(0,2);location.replace("/"+(["ko","vi","fr"].indexOf(l)>=0?l:"en")+"/")})()</script><script defer data-ap-analytics src="https://www.apholdings.kr/analytics/ap-analytics.js?v=20261029-counter1"></script></head><body></body></html>')
+out('/404.html', '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/ko/"><script defer data-ap-analytics src="https://www.apholdings.kr/analytics/ap-analytics.js?v=20261029-counter1"></script></head><body></body></html>')
 out('/CNAME', 'edu.apholdings.kr'); out('/.nojekyll', '')
 urls = [f'/{l}/{s}' for l in LANGS for s in ['', 'cubs/', 'episodes/', 'app/', 'event/', 'event/challenge/', 'board/', 'news/'] + [f'cubs/{c["id"]}/' for c in CUBS]]
 out('/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{ORIGIN}{u}</loc></url>' for u in urls) + '</urlset>')
